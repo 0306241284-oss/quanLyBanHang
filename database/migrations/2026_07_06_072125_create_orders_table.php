@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('orders', function (Blueprint $table) {
+            $table->bigInteger('id',true, true);
+            $table->string('payment_amount',255);
+            $table->int('sub-total');
+            $table->integer('tax');
+            $table->integer('discount');
+            $table->integer('service_charge');
+            $table->integer('total');
+            $table->integer('payment_methode');
+            $table->integer('total_item');
+            $table->integer('id_kasir');
+            $table->string('nama_kasir',255);
+            $table->string('transaction_time',255);
+            $table->enum('order_type',['dinein','reservation']);
+            $table->bigInteger('id_reservasi');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('orders');
+    }
+};
